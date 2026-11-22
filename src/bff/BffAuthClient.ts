@@ -598,7 +598,7 @@ export class BffAuthClient {
     const user = extractUser(data);
     if (user === null) {
       // e.g. a 201 whose body says AUTO_LOGIN_FAILED: the account exists, the session does not.
-      throw new BffRequestError('register: BFF response missing user', null, readBffErrorCode(data));
+      throw new BffRequestError('register: BFF response missing user', null, readBffErrorCode(data), data);
     }
     return user;
   }
@@ -794,11 +794,8 @@ export class BffAuthClient {
   private async postState(path: string, body: object | undefined, label: string): Promise<unknown> {
     const response = await this.postRaw(path, body);
     if (!response.ok) {
-      throw new BffRequestError(
-        `${label} failed with status ${String(response.status)}`,
-        response.status,
-        readBffErrorCode(response.data),
-      );
+      const { status, data } = response;
+      throw new BffRequestError(`${label} failed with status ${String(status)}`, status, readBffErrorCode(data), data);
     }
     return response.data;
   }

@@ -11,12 +11,15 @@ export class BffRequestError extends Error {
   readonly status: number | null;
   /** The body's `errorCode` (e.g. `USER_EXISTS`, `AUTO_LOGIN_FAILED`), or `null`. */
   readonly errorCode: string | null;
+  /** The parsed response body (e.g. a 400 validation `errors` map), or `null`. */
+  readonly body: unknown;
 
-  constructor(message: string, status: number | null, errorCode: string | null) {
+  constructor(message: string, status: number | null, errorCode: string | null, body: unknown = null) {
     super(message);
     this.name = 'BffRequestError';
     this.status = status;
     this.errorCode = errorCode;
+    this.body = body ?? null;
   }
 }
 
