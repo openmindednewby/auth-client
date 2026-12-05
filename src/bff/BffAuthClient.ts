@@ -1,6 +1,7 @@
 import type { HttpClient, HttpResponse } from '../http/HttpClient';
 import { BffRequestError, readBffErrorCode } from './BffRequestError';
 import { toBffUser, type BffUser, type BffWireUser } from './BffUser';
+import { throwOnServerError } from './throwOnServerError';
 
 export type { BffUser, BffWireUser } from './BffUser';
 
@@ -571,11 +572,7 @@ export class BffAuthClient {
     return idpLogoutUrl;
   }
 
-  /**
-   * `GET /bff/me` — the live session's sanitised user, or `null` when there is
-   * no session (the BFF answers `401`). Used at app load to bootstrap auth
-   * state in place of the old token-in-storage check.
-   */
+  /** `GET /bff/me`: the session user, `null` on 401/403, and throws `BffRequestError` on a 5xx. */
   async getCurrentUser(): Promise<BffUser | null> {
     const response = await this.http({
       url: `${this.baseUrl}${ENDPOINTS.me}`,
@@ -583,10 +580,8 @@ export class BffAuthClient {
       headers: { Accept: JSON_CONTENT_TYPE },
       credentials: 'include',
     });
-    if (!response.ok) {
-      return null;
-    }
-    return extractUser(response.data);
+    throwOnServerError(response, 'me');
+    return response.ok ? extractUser(response.data) : null;
   }
 
   /**
