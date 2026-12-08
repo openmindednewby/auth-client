@@ -18,6 +18,8 @@ export interface BffUser {
 /** The user as the BFF sends it: a single role arrives as a bare string. */
 export interface BffWireUser {
   roles?: unknown;
+  tenantId?: unknown;
+  tenant_id?: unknown;
   [key: string]: unknown;
 }
 
@@ -31,7 +33,14 @@ function toRoles(roles: unknown): string[] {
   return [];
 }
 
-/** Normalise a wire user so `roles` is always a `string[]`. */
+function toTenantId(wire: BffWireUser): string | undefined {
+  if (typeof wire.tenantId === 'string') {
+    return wire.tenantId;
+  }
+  return typeof wire.tenant_id === 'string' ? wire.tenant_id : undefined;
+}
+
+/** Normalise a wire user: `roles` is always a `string[]`, `tenant_id` arrives as `tenantId`. */
 export function toBffUser(wire: BffWireUser): BffUser {
-  return { ...wire, roles: toRoles(wire.roles) };
+  return { ...wire, roles: toRoles(wire.roles), tenantId: toTenantId(wire) };
 }
