@@ -56,6 +56,38 @@ describe('toBffUser', () => {
 
     expect(user).toEqual({ sub: 'u1', email: 'a@b.c', tenantId: 't1', roles: ['Admin'] });
   });
+
+  it('with a tenant_id claim only, returns it as tenantId', () => {
+    const wire = { sub: 'u1', tenant_id: 't-snake' };
+
+    const user = toBffUser(wire);
+
+    expect(user.tenantId).toBe('t-snake');
+  });
+
+  it('with both tenantId and tenant_id, keeps tenantId', () => {
+    const wire = { sub: 'u1', tenantId: 't-camel', tenant_id: 't-snake' };
+
+    const user = toBffUser(wire);
+
+    expect(user.tenantId).toBe('t-camel');
+  });
+
+  it('with no tenant claim, leaves tenantId undefined', () => {
+    const wire = { sub: 'u1' };
+
+    const user = toBffUser(wire);
+
+    expect(user.tenantId).toBeUndefined();
+  });
+
+  it('with a non-string tenant_id, leaves tenantId undefined', () => {
+    const wire = { sub: 'u1', tenant_id: 42 };
+
+    const user = toBffUser(wire);
+
+    expect(user.tenantId).toBeUndefined();
+  });
 });
 
 describe('BffAuthClient.getCurrentUser', () => {
