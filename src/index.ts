@@ -20,16 +20,25 @@ export type {
 // `@dloizides/auth-client/oidc` so non-React consumers can tree-shake the
 // `AuthClient` class away entirely.
 export {
+  base64UrlEncodeBytes,
+  buildAuthorizeUrl,
   clearDiscoveryCache,
+  createNativeAuthorizeRequest,
+  createNativePkce,
   deriveCodeChallenge,
   exchangeAuthorizationCode,
   fetchDiscoveryDocument,
   generateCodeVerifier,
   generatePkcePair,
   refreshAccessToken,
+  type AuthorizeUrlInput,
   type ExchangeAuthorizationCodeInput,
   type FetchDiscoveryDocumentInput,
+  type NativeAuthorizeRequest,
+  type NativeAuthorizeRequestInput,
+  type NativePkce,
   type OidcDiscoveryDocument,
+  type PkceCryptoProvider,
   type PkcePair,
   type RefreshAccessTokenInput,
 } from './oidc';
