@@ -21,6 +21,19 @@ export {
   type PkcePair,
 } from './pkce';
 export {
+  buildAuthorizeUrl,
+  createNativeAuthorizeRequest,
+  type AuthorizeUrlInput,
+  type NativeAuthorizeRequest,
+  type NativeAuthorizeRequestInput,
+} from './nativeAuthorize';
+export {
+  base64UrlEncodeBytes,
+  createNativePkce,
+  type NativePkce,
+  type PkceCryptoProvider,
+} from './nativePkce';
+export {
   exchangeAuthorizationCode,
   refreshAccessToken,
   type ExchangeAuthorizationCodeInput,

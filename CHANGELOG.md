@@ -1,5 +1,12 @@
 # Changelog
 
+## 4.10.0 (2026-12-13)
+
+Native (React Native / Hermes) authorization-code sign-in. `buildAuthorizeUrl` builds the code + S256 URL on
+the discovered `authorization_endpoint` (no provider path is assumed). `createNativePkce` draws the verifier
+and a separate `state` from a `PkceCryptoProvider` (inject expo-crypto on Hermes; Web Crypto is the default)
+and base64url-encodes without `btoa` or `Buffer`. `createNativeAuthorizeRequest` combines both.
+
 ## 4.6.0 (2026-11-17)
 
 `/bff/me` and the sign-in calls send `roles` as a bare string when the user has one role. The user
